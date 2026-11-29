@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Eric Hurchey | ASCII Island</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>">
+    <meta
+        name="description"
+        content="Walk around an ASCII island to explore Eric Hurchey's story, work, and projects."
+    >
+    <link rel="stylesheet" href="world.css">
+</head>
+<body>
+    <nav class="world-nav" aria-label="Other versions of this site">
+        <a href="index.html">[ Terminal ]</a>
+        <a href="simple.html">[ Simple HTML ]</a>
+        <a href="1994.html">[ 1994 ]</a>
+        <a href="Eric_Hurchey_Resume.pdf" target="_blank" rel="noreferrer">[ Resume ]</a>
+    </nav>
+
+    <main class="stage">
+        <canvas id="world" aria-label="ASCII Island: an explorable map of Eric Hurchey's portfolio. The Simple HTML link above has the same content as plain text."></canvas>
+    </main>
+
+    <div class="touch-pad">
+        <div class="dpad">
+            <button data-action="up" aria-label="Walk up">^</button>
+            <button data-action="left" aria-label="Walk left">&lt;</button>
+            <button data-action="right" aria-label="Walk right">&gt;</button>
+            <button data-action="down" aria-label="Walk down">v</button>
+        </div>
+        <div class="actions">
+            <button data-action="map" aria-label="Open map">M</button>
+            <button data-action="act" aria-label="Read or close">E</button>
+        </div>
+    </div>
+
+    <noscript>ASCII Island needs JavaScript. The <a href="simple.html">Simple HTML version</a> has the same content.</noscript>
+
+    <script src="content.js"></script>
+    <script type="module" src="world/main.js"></script>
+</body>
+</html>

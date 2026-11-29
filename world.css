@@ -1,0 +1,104 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #0a1210;
+    color: #a5c2ae;
+    font-family: ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+.world-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    padding: 6px 10px;
+    border-bottom: 1px solid #284840;
+    font-size: 13px;
+}
+
+.world-nav a {
+    color: #a5c2ae;
+    text-decoration: none;
+}
+
+.world-nav a:hover,
+.world-nav a:focus-visible {
+    background: #e3786e;
+    color: #0a1210;
+    outline: none;
+}
+
+.stage {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+#world {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+.touch-pad {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .touch-pad {
+        position: fixed;
+        right: 12px;
+        bottom: 16px;
+        left: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        pointer-events: none;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .touch-pad button {
+        width: 48px;
+        height: 48px;
+        border: 1px solid #5d8c7a;
+        background: rgba(10, 18, 16, 0.75);
+        color: #a5c2ae;
+        font: inherit;
+        font-size: 18px;
+        pointer-events: auto;
+    }
+
+    .touch-pad button:active {
+        background: #e3786e;
+        color: #0a1210;
+    }
+
+    .dpad {
+        display: grid;
+        grid-template-areas:
+            ". up ."
+            "left . right"
+            ". down .";
+        gap: 4px;
+    }
+
+    .dpad [data-action="up"] { grid-area: up; }
+    .dpad [data-action="left"] { grid-area: left; }
+    .dpad [data-action="right"] { grid-area: right; }
+    .dpad [data-action="down"] { grid-area: down; }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+    }
+}

@@ -33,4 +33,7 @@ echo "Using Node: $NODE_BIN"
 "$NODE_BIN" --check "$ROOT_DIR/content.js"
 "$NODE_BIN" --check "$ROOT_DIR/main.js"
 "$NODE_BIN" --check "$ROOT_DIR/simple.js"
+for file in "$ROOT_DIR"/world/*.js; do
+  "$NODE_BIN" --check "$file"
+done
 echo "JavaScript syntax checks passed."
